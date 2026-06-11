@@ -1,122 +1,108 @@
 "use client";
 
-import { BloodType, Generation, BLOOD_TYPES, GENERATIONS } from "@/lib/members";
+import { CATEGORIES, STATUSES, Category, ItemStatus } from "@/lib/types";
 
 interface FilterPanelProps {
-  selectedGeneration: Generation | "all";
-  selectedBloodType: BloodType | "all";
-  selectedHometown: string | "all";
-  showActiveOnly: boolean;
-  hometowns: string[];
-  onGenerationChange: (gen: Generation | "all") => void;
-  onBloodTypeChange: (type: BloodType | "all") => void;
-  onHometownChange: (hometown: string | "all") => void;
-  onActiveOnlyChange: (active: boolean) => void;
-  totalCount: number;
+  selectedCategory: Category | "all";
+  selectedStatus: ItemStatus | "all";
+  selectedLocation: string | "all";
+  locations: string[];
+  onCategoryChange: (cat: Category | "all") => void;
+  onStatusChange: (status: ItemStatus | "all") => void;
+  onLocationChange: (loc: string | "all") => void;
+  onReset: () => void;
   filteredCount: number;
+  totalCount: number;
 }
 
 export default function FilterPanel({
-  selectedGeneration,
-  selectedBloodType,
-  selectedHometown,
-  showActiveOnly,
-  hometowns,
-  onGenerationChange,
-  onBloodTypeChange,
-  onHometownChange,
-  onActiveOnlyChange,
-  totalCount,
+  selectedCategory,
+  selectedStatus,
+  selectedLocation,
+  locations,
+  onCategoryChange,
+  onStatusChange,
+  onLocationChange,
+  onReset,
   filteredCount,
+  totalCount,
 }: FilterPanelProps) {
+  const hasFilter =
+    selectedCategory !== "all" || selectedStatus !== "all" || selectedLocation !== "all";
+
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm space-y-4">
+    <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="font-semibold text-gray-700 text-sm">絞り込み</h2>
-        <span className="text-xs text-gray-500">
-          {filteredCount} / {totalCount} 人
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-gray-400">{filteredCount}/{totalCount}</span>
+          {hasFilter && (
+            <button onClick={onReset} className="text-xs text-brand-600 hover:underline">
+              リセット
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* 期生フィルター */}
       <div>
-        <p className="text-xs font-medium text-gray-500 mb-2">期生</p>
-        <div className="flex flex-wrap gap-2">
+        <p className="text-xs font-medium text-gray-500 mb-2">カテゴリー</p>
+        <div className="flex flex-wrap gap-1.5">
           <button
-            onClick={() => onGenerationChange("all")}
-            className={`filter-chip ${selectedGeneration === "all" ? "filter-chip-active" : "filter-chip-inactive"}`}
+            onClick={() => onCategoryChange("all")}
+            className={`filter-chip ${selectedCategory === "all" ? "filter-chip-active" : "filter-chip-inactive"}`}
           >
-            全員
+            すべて
           </button>
-          {GENERATIONS.map((gen) => (
+          {CATEGORIES.map((cat) => (
             <button
-              key={gen}
-              onClick={() => onGenerationChange(gen)}
-              className={`filter-chip ${selectedGeneration === gen ? "filter-chip-active" : "filter-chip-inactive"}`}
+              key={cat}
+              onClick={() => onCategoryChange(cat)}
+              className={`filter-chip ${selectedCategory === cat ? "filter-chip-active" : "filter-chip-inactive"}`}
             >
-              {gen}
+              {cat}
             </button>
           ))}
         </div>
       </div>
 
-      {/* 血液型フィルター */}
       <div>
-        <p className="text-xs font-medium text-gray-500 mb-2">血液型</p>
-        <div className="flex flex-wrap gap-2">
+        <p className="text-xs font-medium text-gray-500 mb-2">ステータス</p>
+        <div className="flex flex-wrap gap-1.5">
           <button
-            onClick={() => onBloodTypeChange("all")}
-            className={`filter-chip ${selectedBloodType === "all" ? "filter-chip-active" : "filter-chip-inactive"}`}
+            onClick={() => onStatusChange("all")}
+            className={`filter-chip ${selectedStatus === "all" ? "filter-chip-active" : "filter-chip-inactive"}`}
           >
-            全て
+            すべて
           </button>
-          {BLOOD_TYPES.filter((t) => t !== "不明").map((type) => (
+          {STATUSES.map((s) => (
             <button
-              key={type}
-              onClick={() => onBloodTypeChange(type)}
-              className={`filter-chip ${selectedBloodType === type ? "filter-chip-active" : "filter-chip-inactive"}`}
+              key={s}
+              onClick={() => onStatusChange(s)}
+              className={`filter-chip ${selectedStatus === s ? "filter-chip-active" : "filter-chip-inactive"}`}
             >
-              {type}型
+              {s}
             </button>
           ))}
         </div>
       </div>
 
-      {/* 出身地フィルター */}
-      <div>
-        <p className="text-xs font-medium text-gray-500 mb-2">出身地</p>
-        <select
-          value={selectedHometown}
-          onChange={(e) => onHometownChange(e.target.value)}
-          className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-sakura-400 focus:border-transparent"
-        >
-          <option value="all">全ての都道府県</option>
-          {hometowns.map((hometown) => (
-            <option key={hometown} value={hometown}>
-              {hometown}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* 在籍フィルター */}
-      <div className="flex items-center gap-3">
-        <label className="flex items-center gap-2 cursor-pointer">
-          <div
-            onClick={() => onActiveOnlyChange(!showActiveOnly)}
-            className={`w-10 h-6 rounded-full transition-colors duration-200 relative ${
-              showActiveOnly ? "bg-sakura-500" : "bg-gray-200"
-            }`}
+      {locations.length > 0 && (
+        <div>
+          <p className="text-xs font-medium text-gray-500 mb-2">保管場所</p>
+          <select
+            value={selectedLocation}
+            onChange={(e) => onLocationChange(e.target.value)}
+            className="form-input"
           >
-            <div
-              className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-200 ${
-                showActiveOnly ? "translate-x-4" : "translate-x-0"
-              }`}
-            />
-          </div>
-          <span className="text-sm text-gray-600">現役メンバーのみ</span>
-        </label>
-      </div>
+            <option value="all">すべての場所</option>
+            {locations.map((loc) => (
+              <option key={loc} value={loc}>
+                {loc}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
     </div>
   );
 }

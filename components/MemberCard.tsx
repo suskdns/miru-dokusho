@@ -1,121 +1,87 @@
 "use client";
 
-import Link from "next/link";
-import { Member, calculateAge, formatBirthday } from "@/lib/members";
+import { Item, STATUS_COLORS, CATEGORY_ICONS } from "@/lib/types";
 
-const generationColors: Record<string, { bg: string; text: string }> = {
-  "1期生": { bg: "bg-pink-100", text: "text-pink-700" },
-  "2期生": { bg: "bg-purple-100", text: "text-purple-700" },
-  "3期生": { bg: "bg-blue-100", text: "text-blue-700" },
-  "4期生": { bg: "bg-green-100", text: "text-green-700" },
-};
-
-const bloodTypeColors: Record<string, string> = {
-  A: "bg-red-50 text-red-600 border-red-100",
-  B: "bg-blue-50 text-blue-600 border-blue-100",
-  O: "bg-yellow-50 text-yellow-600 border-yellow-100",
-  AB: "bg-purple-50 text-purple-600 border-purple-100",
-};
-
-const avatarColors = [
-  "from-pink-400 to-rose-500",
-  "from-purple-400 to-indigo-500",
-  "from-sky-400 to-blue-500",
-  "from-emerald-400 to-teal-500",
-  "from-amber-400 to-orange-500",
-  "from-fuchsia-400 to-pink-500",
-];
-
-interface MemberCardProps {
-  member: Member;
-  index: number;
+interface ItemCardProps {
+  item: Item;
+  onEdit: (item: Item) => void;
+  onDelete: (id: string) => void;
 }
 
-export default function MemberCard({ member, index }: MemberCardProps) {
-  const genColor = generationColors[member.generation] ?? generationColors["1期生"];
-  const bloodColor = bloodTypeColors[member.bloodType] ?? "bg-gray-50 text-gray-600 border-gray-100";
-  const avatarGradient = avatarColors[index % avatarColors.length];
-  const age = calculateAge(member.birthday);
-
+export default function ItemCard({ item, onEdit, onDelete }: ItemCardProps) {
   return (
-    <Link href={`/members/${member.id}`}>
-      <div className="member-card group">
-        {/* カラーバー */}
-        <div className={`h-1.5 w-full bg-gradient-to-r ${avatarGradient}`} />
-
-        <div className="p-5">
-          {/* アバターと名前 */}
-          <div className="flex items-center gap-4 mb-4">
-            <div
-              className={`w-14 h-14 rounded-full bg-gradient-to-br ${avatarGradient} flex items-center justify-center text-white font-bold text-lg flex-shrink-0 shadow-md`}
-            >
-              {member.name.charAt(0)}
-            </div>
+    <div className="item-card group">
+      <div className="p-4">
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-2xl flex-shrink-0">{CATEGORY_ICONS[item.category]}</span>
             <div className="min-w-0">
-              <h3 className="font-bold text-gray-800 text-lg leading-tight group-hover:text-sakura-600 transition-colors">
-                {member.name}
-              </h3>
-              <p className="text-xs text-gray-500 mt-0.5">{member.nameRomaji}</p>
-              {member.nickname && (
-                <p className="text-xs text-sakura-500 mt-0.5">「{member.nickname}」</p>
-              )}
+              <h3 className="font-semibold text-gray-800 text-sm truncate">{item.name}</h3>
+              <p className="text-xs text-gray-400">{item.category}</p>
             </div>
           </div>
+          <span className={`flex-shrink-0 text-xs px-2 py-0.5 rounded-full font-medium ${STATUS_COLORS[item.status]}`}>
+            {item.status}
+          </span>
+        </div>
 
-          {/* バッジ行 */}
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            <span className={`generation-badge ${genColor.bg} ${genColor.text}`}>
-              {member.generation}
-            </span>
-            {member.position && (
-              <span className="generation-badge bg-sakura-50 text-sakura-700">
-                {member.position}
-              </span>
-            )}
-            {!member.isActive && (
-              <span className="generation-badge bg-gray-100 text-gray-500">
-                卒業
-              </span>
-            )}
-          </div>
+        {item.description && (
+          <p className="text-xs text-gray-500 mb-2 line-clamp-2">{item.description}</p>
+        )}
 
-          {/* プロフィール詳細 */}
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-400 w-4">🎂</span>
-              <span className="text-gray-600">
-                {formatBirthday(member.birthday)}
-                <span className="text-gray-400 ml-1">({age}歳)</span>
-              </span>
+        <div className="space-y-1 mb-3">
+          {item.location && (
+            <div className="flex items-center gap-1.5 text-xs text-gray-500">
+              <svg className="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span className="truncate">{item.location}</span>
             </div>
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-400 w-4">📍</span>
-              <span className="text-gray-600">{member.hometown}</span>
+          )}
+          {item.status === "貸出中" && item.lentTo && (
+            <div className="flex items-center gap-1.5 text-xs text-amber-600">
+              <svg className="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span className="truncate">{item.lentTo}に貸出中</span>
             </div>
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-400 w-4">📏</span>
-              <span className="text-gray-600">{member.height}cm</span>
+          )}
+          {item.purchasePrice !== null && (
+            <div className="flex items-center gap-1.5 text-xs text-gray-500">
+              <svg className="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>¥{item.purchasePrice.toLocaleString()}</span>
             </div>
-          </div>
+          )}
+        </div>
 
-          {/* 血液型 */}
-          <div className="mt-3 flex items-center justify-between">
-            <span
-              className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${bloodColor}`}
-            >
-              {member.bloodType}型
-            </span>
-            <svg
-              className="w-4 h-4 text-gray-300 group-hover:text-sakura-400 transition-colors"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+        {item.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1 mb-3">
+            {item.tags.map((tag) => (
+              <span key={tag} className="text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded-md">
+                #{tag}
+              </span>
+            ))}
           </div>
+        )}
+
+        <div className="flex gap-2 pt-2 border-t border-gray-50">
+          <button
+            onClick={() => onEdit(item)}
+            className="flex-1 text-xs text-brand-600 hover:text-brand-700 font-medium py-1 hover:bg-brand-50 rounded-lg transition-colors"
+          >
+            編集
+          </button>
+          <button
+            onClick={() => onDelete(item.id)}
+            className="flex-1 text-xs text-red-500 hover:text-red-600 font-medium py-1 hover:bg-red-50 rounded-lg transition-colors"
+          >
+            削除
+          </button>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
