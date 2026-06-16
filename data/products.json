@@ -1,0 +1,54 @@
+[
+  {
+    "id": "speedy_25",
+    "modelNumber": "M41528",
+    "name": "スピーディ25",
+    "line": "モノグラム",
+    "stampLocations": [
+      {
+        "label": "内側ポケット裏",
+        "imageFile": "stamp_1.jpg",
+        "description": "内側のフラットポケットを開いた裏側に刻印あり"
+      },
+      {
+        "label": "本体内側",
+        "imageFile": "stamp_2.jpg",
+        "description": "本体内部、底面に近い縫い目付近"
+      }
+    ],
+    "notes": "年代により刻印位置が異なる場合あり"
+  },
+  {
+    "id": "neverfull_mm",
+    "modelNumber": "M40995",
+    "name": "ネヴァーフル MM",
+    "line": "モノグラム",
+    "stampLocations": [
+      {
+        "label": "内側ポーチ裏",
+        "imageFile": "stamp_1.jpg",
+        "description": "付属ポーチの内側、ファスナー付近に刻印あり"
+      }
+    ],
+    "notes": "2010年以降のモデルはポーチ内側に刻印"
+  },
+  {
+    "id": "alma_bb",
+    "modelNumber": "M53152",
+    "name": "アルマ BB",
+    "line": "エピ",
+    "stampLocations": [
+      {
+        "label": "内側底面",
+        "imageFile": "stamp_1.jpg",
+        "description": "バッグ内部の底面中央付近"
+      },
+      {
+        "label": "ファスナー引手裏",
+        "imageFile": "stamp_2.jpg",
+        "description": "ファスナーの引手金具の裏側"
+      }
+    ],
+    "notes": null
+  }
+]

@@ -9,6 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        lv: {
+          black: "#1a1a1a",
+          gold: "#c9a96e",
+          beige: "#f5f0e8",
+          warmgray: "#8c8279",
+          lightgray: "#f0ece6",
+        },
         sakura: {
           50: "#fdf2f8",
           100: "#fce7f3",
