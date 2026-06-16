@@ -1,6 +1,11 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 export default function Header() {
+  const pathname = usePathname();
+
   return (
     <header className="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center gap-3">
@@ -13,9 +18,28 @@ export default function Header() {
             <p className="text-xs text-gray-500">プロフィール検索</p>
           </div>
         </div>
-        <div className="ml-auto text-xs text-gray-400">
-          メンバー情報一覧
-        </div>
+        <nav className="ml-auto flex items-center gap-2">
+          <Link
+            href="/"
+            className={`text-sm px-3 py-1.5 rounded-full transition-colors ${
+              pathname === "/"
+                ? "bg-sakura-100 text-sakura-700 font-medium"
+                : "text-gray-500 hover:text-sakura-600"
+            }`}
+          >
+            メンバー検索
+          </Link>
+          <Link
+            href="/datecode"
+            className={`text-sm px-3 py-1.5 rounded-full transition-colors ${
+              pathname === "/datecode"
+                ? "bg-sakura-100 text-sakura-700 font-medium"
+                : "text-gray-500 hover:text-sakura-600"
+            }`}
+          >
+            LV刻印検索
+          </Link>
+        </nav>
       </div>
     </header>
   );

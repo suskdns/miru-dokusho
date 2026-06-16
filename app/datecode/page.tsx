@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import Link from 'next/link'
 import productsData from '../../data/products.json'
 
 // Types
@@ -290,9 +291,17 @@ export default function DatecodePage() {
     <main className="min-h-screen bg-[#f5f0e8]">
       <header className="bg-[#1a1a1a] py-6 px-6 sticky top-0 z-10 shadow-lg">
         <div className="max-w-2xl mx-auto">
-          <p className="text-[#c9a96e] text-xs tracking-widest uppercase mb-1">
-            Louis Vuitton
-          </p>
+          <div className="flex items-center justify-between mb-1">
+            <p className="text-[#c9a96e] text-xs tracking-widest uppercase">
+              Louis Vuitton
+            </p>
+            <Link
+              href="/"
+              className="text-white/50 hover:text-white text-xs transition-colors"
+            >
+              ← メンバー検索へ
+            </Link>
+          </div>
           <h1 className="text-white text-xl font-semibold mb-4">製造刻印 検索</h1>
           <div className="relative">
             <input
